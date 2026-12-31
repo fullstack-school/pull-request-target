@@ -1,0 +1,31 @@
+const FILES = { label: '.github/workflows/label-target.yml', other: '.github/workflows/label.yml' };
+
+const OTHER_EVENTS = [
+  'issues', 'issue_comment', 'merge_group', 'pull_request', 'push', 'release', 'schedule', 'workflow_call', 'workflow_dispatch', 'workflow_run',
+];
+
+export type Policy = {
+  name: string;
+  enforcement: 'active' | 'evaluate' | 'disabled';
+  conditions?: { workflow_path: { include: string[]; exclude: string[] } };
+  rules: [{ type: 'restrict_action_events'; parameters: { allowed_events: string[] } }];
+};
+
+const policy = (name: string, events: string[], include?: string[], exclude: string[] = [], enforcement: Policy['enforcement'] = 'active'): Policy => ({
+  name,
+  enforcement,
+  ...(include ? { conditions: { workflow_path: { include, exclude } } } : {}),
+  rules: [{ type: 'restrict_action_events', parameters: { allowed_events: events } }],
+});
+
+const allowLabeller = policy('Labeller may use pull_request_target', ['pull_request_target'], [FILES.label]);
+
+export const CASES: Record<string, Policy[]> = {
+  none: [],
+  'one-file': [allowLabeller],
+  'unrelated-file': [policy('Another file, pull_request only', ['pull_request'], [FILES.other])],
+  'evaluate-only': [policy('Evaluate', ['push'], [FILES.other], [], 'evaluate')],
+  'disabled-policy': [{ ...allowLabeller, enforcement: 'disabled' }],
+  'whole-repo': [policy('Every file', ['pull_request_target'])],
+  'two-policies': [allowLabeller, policy('Everything else, without pull_request_target', OTHER_EVENTS, [], [FILES.label])],
+};

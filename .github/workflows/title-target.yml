@@ -1,0 +1,12 @@
+# A second workflow on the same event. No policy in this repo ever names it.
+name: title-target
+on:
+  pull_request_target:
+permissions: {}
+jobs:
+  title:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: test "${#TITLE}" -ge 10

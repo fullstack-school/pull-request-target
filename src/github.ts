@@ -2,7 +2,15 @@ import { execFileSync } from 'node:child_process';
 
 export const REPO = process.env.REPO ?? 'fullstack-school/pull-request-target';
 
-export type Run = { id: number; path: string; event: string; status: string; conclusion: string | null; created_at: string; html_url: string };
+export type Run = {
+  id: number;
+  path: string;
+  event: string;
+  status: string;
+  conclusion: string | null;
+  created_at: string;
+  html_url: string;
+};
 
 export function gh(args: string[], input?: unknown): string {
   for (let attempt = 1; ; attempt++) {
@@ -20,7 +28,10 @@ export function gh(args: string[], input?: unknown): string {
 }
 
 export const api = <T>(path: string, method = 'GET', body?: unknown): T => {
-  const out = gh(['api', '-X', method, `repos/${REPO}/${path}`, ...(body === undefined ? [] : ['--input', '-'])], body);
+  const out = gh(
+    ['api', '-X', method, `repos/${REPO}/${path}`, ...(body === undefined ? [] : ['--input', '-'])],
+    body,
+  );
   return (out ? JSON.parse(out) : undefined) as T;
 };
 
@@ -33,5 +44,9 @@ export async function blockedMessage(run: Run): Promise<string | null> {
     .replace(/<[^>]+>/g, ' ')
     .replaceAll('&#39;', "'")
     .replace(/\s+/g, ' ');
-  return /(GitHub restricts `pull_request_target`.*?Actions policy\.|Event '\w+' is not allowed to trigger.*?\.yml'\.)/.exec(text)?.[1] ?? null;
+  return (
+    /(GitHub restricts `pull_request_target`.*?Actions policy\.|Event '\w+' is not allowed to trigger.*?\.yml'\.)/.exec(
+      text,
+    )?.[1] ?? null
+  );
 }

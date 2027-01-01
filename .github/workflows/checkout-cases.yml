@@ -2,8 +2,9 @@
 name: checkout-cases
 on:
   workflow_dispatch:
-    inputs:
-      pr: { description: A pull request with at least two commits, required: true }
+  push:
+    branches: [main]
+    paths: [src/checkout-cases.ts, .github/workflows/checkout-cases.yml]
 permissions:
   contents: read
 jobs:
@@ -16,7 +17,6 @@ jobs:
         with: { node-version-file: .nvmrc }
       - env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ inputs.pr }}
         run: node src/checkout-cases.ts
       - uses: actions/upload-artifact@v7
         with: { name: checkout-cases, path: recordings/checkout-cases.json }

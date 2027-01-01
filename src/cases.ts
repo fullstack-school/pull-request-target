@@ -19,7 +19,7 @@ const events = (...allowed: string[]): Policy['rules'] => [
   { type: 'restrict_action_events', parameters: { allowed_events: allowed } },
 ];
 
-const allowLabeller = load('allow-labeller');
+const allowLabeler = load('allow-labeler');
 // A workflow on pull_request, which the default block never touched.
 const anotherFile = {
   workflow_path: { include: ['.github/workflows/label.yml'], exclude: [] },
@@ -40,7 +40,7 @@ export const CASES: Record<string, Policy[]> = {
       ],
     },
   ],
-  'one-file': [allowLabeller],
+  'one-file': [allowLabeler],
   'unrelated-file': [
     {
       name: 'Another file, pull_request only',
@@ -57,9 +57,9 @@ export const CASES: Record<string, Policy[]> = {
       rules: events('push'),
     },
   ],
-  'disabled-policy': [{ ...allowLabeller, enforcement: 'disabled' }],
+  'disabled-policy': [{ ...allowLabeler, enforcement: 'disabled' }],
   'whole-repo': [
     { name: 'Every file', enforcement: 'active', rules: events('pull_request_target') },
   ],
-  'two-policies': [allowLabeller, load('everything-else')],
+  'two-policies': [allowLabeler, load('everything-else')],
 };

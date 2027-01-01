@@ -46,7 +46,7 @@ REPO=you/your-copy PR=1 npm run case -- 1 one-file two-policies
 
 ## Use it in your project
 
-First try to leave the trigger. This labeller runs on `pull_request` and skips forks, whose token can't write:
+First try to leave the trigger. This labeler runs on `pull_request` and skips forks, whose token can't write:
 
 <!-- include: .github/workflows/label.yml#label -->
 ```yaml
@@ -69,7 +69,7 @@ If one file has to keep `pull_request_target`, put its path in both files in `po
 
 ```bash
 gh api repos/OWNER/REPO/actions/policies --input policies/everything-else.json
-gh api repos/OWNER/REPO/actions/policies --input policies/allow-labeller.json
+gh api repos/OWNER/REPO/actions/policies --input policies/allow-labeler.json
 ```
 
 ## How it works
@@ -77,7 +77,7 @@ gh api repos/OWNER/REPO/actions/policies --input policies/allow-labeller.json
 | File | What it does |
 |---|---|
 | `.github/workflows/label-target.yml`, `title-target.yml` | The two blocked workflows. With no policy they fail on every pull request here, on purpose |
-| `.github/workflows/label.yml`, `auto-merge.yml` | The labeller and Dependabot auto-merge on `pull_request` |
+| `.github/workflows/label.yml`, `auto-merge.yml` | The labeler and Dependabot auto-merge on `pull_request` |
 | `.github/workflows/tests.yml`, `tests-comment.yml` | Tests with a read-only token, then a `workflow_run` workflow that comments the output |
 | `policies/` | The two policies to copy |
 | `src/run-case.ts` | Sets a case's policies, reopens a pull request, records what GitHub started |

@@ -10,7 +10,7 @@ const row = (name: string) => {
   const found = started().find((r) => r.name === name);
   assert.ok(found, `no recordings for ${name}`);
   assert.equal(found.rounds, 3);
-  return [found.labeller, found.title, found.pullRequest];
+  return [found.labeler, found.title, found.pullRequest];
 };
 
 test('with no policy GitHub blocks both pull_request_target files, and five of six run pages say why', () => {

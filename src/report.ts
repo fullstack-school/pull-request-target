@@ -53,7 +53,7 @@ export function started() {
     return {
       name,
       rounds: rounds.length,
-      labeller: count('label-target'),
+      labeler: count('label-target'),
       title: count('title-target'),
       pullRequest: count('label'),
     };
@@ -71,7 +71,7 @@ if (import.meta.main) {
     console.log(`${'policies'.padEnd(16)} label-target.yml  title-target.yml  label.yml`);
     for (const r of started())
       console.log(
-        `${r.name.padEnd(16)} ${[r.labeller, r.title, r.pullRequest].map((n) => (n ? `started ${n}/${r.rounds}` : `blocked ${r.rounds}/${r.rounds}`).padEnd(17)).join(' ')}`.trimEnd(),
+        `${r.name.padEnd(16)} ${[r.labeler, r.title, r.pullRequest].map((n) => (n ? `started ${n}/${r.rounds}` : `blocked ${r.rounds}/${r.rounds}`).padEnd(17)).join(' ')}`.trimEnd(),
       );
   }
 }

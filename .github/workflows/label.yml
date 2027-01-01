@@ -1,4 +1,4 @@
-# The labeller moved to pull_request. A pull request from a fork gets a read-only token, so it is skipped.
+# The labeler moved to pull_request. A pull request from a fork gets a read-only token, so it is skipped.
 name: label
 # #region label
 on:

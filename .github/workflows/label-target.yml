@@ -1,4 +1,4 @@
-# The labeller as many public repos still have it. GitHub blocks it until an Actions policy allows the event.
+# The labeler as many public repos still have it. GitHub blocks it until an Actions policy allows the event.
 name: label-target
 # #region trigger
 on:

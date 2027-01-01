@@ -40,13 +40,38 @@
           "type": "restrict_action_events",
           "parameters": {
             "allowed_events": [
-              "issues",
+              "branch_protection_rule",
+              "check_run",
+              "check_suite",
+              "create",
+              "delete",
+              "deployment",
+              "deployment_status",
+              "discussion",
+              "discussion_comment",
+              "fork",
+              "gollum",
+              "image_version",
               "issue_comment",
+              "issues",
+              "label",
               "merge_group",
+              "milestone",
+              "page_build",
+              "project",
+              "project_card",
+              "project_column",
+              "public",
               "pull_request",
+              "pull_request_review",
+              "pull_request_review_comment",
               "push",
+              "registry_package",
               "release",
+              "repository_dispatch",
               "schedule",
+              "status",
+              "watch",
               "workflow_call",
               "workflow_dispatch",
               "workflow_run"
@@ -62,24 +87,24 @@
       "event": "pull_request_target",
       "conclusion": "success",
       "message": null,
-      "created_at": "2026-12-31T16:16:32Z",
-      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997885816"
+      "created_at": "2027-01-01T03:05:47Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53079893938"
     },
     {
       "path": ".github/workflows/label.yml",
       "event": "pull_request",
       "conclusion": "success",
       "message": null,
-      "created_at": "2026-12-31T16:16:32Z",
-      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997885452"
+      "created_at": "2027-01-01T03:05:46Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53079893693"
     },
     {
       "path": ".github/workflows/title-target.yml",
       "event": "pull_request_target",
       "conclusion": "startup_failure",
       "message": "Event 'pull_request_target' is not allowed to trigger Actions workflows. Workflow file: '.github/workflows/title-target.yml'.",
-      "created_at": "2026-12-31T16:16:33Z",
-      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997887603"
+      "created_at": "2027-01-01T03:05:47Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53079895155"
     }
   ]
 }

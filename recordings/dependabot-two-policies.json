@@ -1,0 +1,50 @@
+[
+  {
+    "name": "label",
+    "event": "pull_request",
+    "path": ".github/workflows/label.yml",
+    "conclusion": "success",
+    "created_at": "2027-01-01T03:07:10Z",
+    "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53080040093"
+  },
+  {
+    "name": "tests",
+    "event": "pull_request",
+    "path": ".github/workflows/tests.yml",
+    "conclusion": "success",
+    "created_at": "2027-01-01T03:07:10Z",
+    "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53080040057"
+  },
+  {
+    "name": "auto-merge",
+    "event": "pull_request",
+    "path": ".github/workflows/auto-merge.yml",
+    "conclusion": "success",
+    "created_at": "2027-01-01T03:07:10Z",
+    "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53080040032"
+  },
+  {
+    "name": "title-target",
+    "event": "pull_request_target",
+    "path": ".github/workflows/title-target.yml",
+    "conclusion": "startup_failure",
+    "created_at": "2027-01-01T03:07:09Z",
+    "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53080037730"
+  },
+  {
+    "name": "label-target",
+    "event": "pull_request_target",
+    "path": ".github/workflows/label-target.yml",
+    "conclusion": "success",
+    "created_at": "2027-01-01T03:07:08Z",
+    "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53080036637"
+  },
+  {
+    "name": "npm_and_yarn in /deps - Update #1844097068",
+    "event": "dynamic",
+    "path": "dynamic/dependabot/dependabot-updates",
+    "conclusion": "success",
+    "created_at": "2027-01-01T03:06:24Z",
+    "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/53079960589"
+  }
+]

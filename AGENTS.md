@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Instructions for coding agents working in this repo. It is the example code for the fullstack.school
-article "Why did my pull_request_target workflow stop running?" (https://fullstack.school/pull-request-target/).
+article "Allowing one pull_request_target workflow unblocks all of them" (https://fullstack.school/pull-request-target/).
 
 - Node 24.7 or later runs the TypeScript in `src/` and `test/` directly: no build step. Imports use the
   `.ts` extension, and only type syntax Node can strip is allowed (`erasableSyntaxOnly`).

@@ -1,7 +1,23 @@
 {
   "name": "pull-request-target",
-  "title": "Why did my pull_request_target workflow stop running?",
+  "title": "Allowing one pull_request_target workflow unblocks all of them",
   "article": "https://fullstack.school/pull-request-target/",
-  "measured": { "on": "", "items": [] },
+  "measured": {
+    "on": "31 Dec 2026 and 1 Jan 2027 · one public repo on a free personal account, 3 rounds per policy setup, GitHub-hosted ubuntu-24.04 runners · actions/checkout 7.0.1 · Claude Code 2.1.358, claude-opus-5-6",
+    "items": [
+      {
+        "value": "2 of 2",
+        "label": "pull_request_target files that started when the policy named only one of them, in all three rounds"
+      },
+      {
+        "value": "1 of 2",
+        "label": "that started once a second policy covered every other file"
+      },
+      {
+        "value": "4 of 9",
+        "label": "ways to check out a fork's code that actions/checkout did not refuse, in a simulated fork event"
+      }
+    ]
+  },
   "tryInXano": false
 }

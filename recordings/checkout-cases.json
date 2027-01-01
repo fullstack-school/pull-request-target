@@ -1,0 +1,164 @@
+{
+  "on": "2027-01-01T03:04:38.471Z",
+  "node": "v24.22.3",
+  "kernel": "7.0.0-1020-azure",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "run": "53079745141",
+  "pr": 3,
+  "results": [
+    {
+      "version": "v7.0.1",
+      "release": "7.0.1",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "cases": [
+        {
+          "event": "pull_request_target",
+          "label": "no ref",
+          "exit": 0,
+          "refused": null,
+          "workspace": "main"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: pull_request.head.sha",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: refs/pull/N/head",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: refs/pull/N/merge",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "repository: the fork",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "workflow_run",
+          "label": "ref: workflow_run.head_sha",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'workflow_run' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: an earlier commit of the PR",
+          "exit": 0,
+          "refused": null,
+          "workspace": "earlier pull request commit"
+        },
+        {
+          "event": "issue_comment",
+          "label": "ref: refs/pull/N/head",
+          "exit": 0,
+          "refused": null,
+          "workspace": "pull request head"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "run: git fetch",
+          "exit": 0,
+          "refused": null,
+          "workspace": "pull request head"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "run: gh pr checkout",
+          "exit": 0,
+          "refused": null,
+          "workspace": "pull request head"
+        }
+      ]
+    },
+    {
+      "version": "v4",
+      "release": "4.3.0",
+      "commit": "11d5960a326750d5838078e36cf38b85af677262",
+      "cases": [
+        {
+          "event": "pull_request_target",
+          "label": "no ref",
+          "exit": 0,
+          "refused": null,
+          "workspace": "main"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: pull_request.head.sha",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: refs/pull/N/head",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: refs/pull/N/merge",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "repository: the fork",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'pull_request_target' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "workflow_run",
+          "label": "ref: workflow_run.head_sha",
+          "exit": 1,
+          "refused": "Refusing to check out fork pull request code from a 'workflow_run' workflow",
+          "workspace": "empty"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "ref: an earlier commit of the PR",
+          "exit": 0,
+          "refused": null,
+          "workspace": "earlier pull request commit"
+        },
+        {
+          "event": "issue_comment",
+          "label": "ref: refs/pull/N/head",
+          "exit": 0,
+          "refused": null,
+          "workspace": "pull request head"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "run: git fetch",
+          "exit": 0,
+          "refused": null,
+          "workspace": "pull request head"
+        },
+        {
+          "event": "pull_request_target",
+          "label": "run: gh pr checkout",
+          "exit": 0,
+          "refused": null,
+          "workspace": "pull request head"
+        }
+      ]
+    }
+  ]
+}

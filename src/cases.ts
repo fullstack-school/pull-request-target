@@ -1,43 +1,4 @@
-const FILES = { label: '.github/workflows/label-target.yml', other: '.github/workflows/label.yml' };
-
-/** Every event the policies API documents except pull_request_target. */
-export const OTHER_EVENTS = [
-  'branch_protection_rule',
-  'check_run',
-  'check_suite',
-  'create',
-  'delete',
-  'deployment',
-  'deployment_status',
-  'discussion',
-  'discussion_comment',
-  'fork',
-  'gollum',
-  'image_version',
-  'issue_comment',
-  'issues',
-  'label',
-  'merge_group',
-  'milestone',
-  'page_build',
-  'project',
-  'project_card',
-  'project_column',
-  'public',
-  'pull_request',
-  'pull_request_review',
-  'pull_request_review_comment',
-  'push',
-  'registry_package',
-  'release',
-  'repository_dispatch',
-  'schedule',
-  'status',
-  'watch',
-  'workflow_call',
-  'workflow_dispatch',
-  'workflow_run',
-];
+import { readFileSync } from 'node:fs';
 
 export type Policy = {
   name: string;
@@ -52,35 +13,24 @@ export type Policy = {
   )[];
 };
 
-const policy = (
-  name: string,
-  events: string[],
-  include?: string[],
-  exclude: string[] = [],
-  enforcement: Policy['enforcement'] = 'active',
-): Policy => ({
-  name,
-  enforcement,
-  ...(include ? { conditions: { workflow_path: { include, exclude } } } : {}),
-  rules: [{ type: 'restrict_action_events', parameters: { allowed_events: events } }],
-});
+const load = (name: string): Policy =>
+  JSON.parse(readFileSync(new URL(`../policies/${name}.json`, import.meta.url), 'utf8'));
+const events = (...allowed: string[]): Policy['rules'] => [
+  { type: 'restrict_action_events', parameters: { allowed_events: allowed } },
+];
 
-const allowLabeller = policy(
-  'Labeller may use pull_request_target',
-  ['pull_request_target'],
-  [FILES.label],
-);
+const allowLabeller = load('allow-labeller');
+// A workflow on pull_request, which the default block never touched.
+const anotherFile = {
+  workflow_path: { include: ['.github/workflows/label.yml'], exclude: [] },
+};
 
 export const CASES: Record<string, Policy[]> = {
   none: [],
-  'one-file': [allowLabeller],
-  'unrelated-file': [policy('Another file, pull_request only', ['pull_request'], [FILES.other])],
-  'evaluate-only': [policy('Evaluate', ['push'], [FILES.other], [], 'evaluate')],
-  'disabled-policy': [{ ...allowLabeller, enforcement: 'disabled' }],
   // The repo's own account, which opens the pull request.
   'actors-only': [
     {
-      name: 'Actors',
+      name: 'Actors only',
       enforcement: 'active',
       rules: [
         {
@@ -90,9 +40,26 @@ export const CASES: Record<string, Policy[]> = {
       ],
     },
   ],
-  'whole-repo': [policy('Every file', ['pull_request_target'])],
-  'two-policies': [
-    allowLabeller,
-    policy('Everything else, without pull_request_target', OTHER_EVENTS, [], [FILES.label]),
+  'one-file': [allowLabeller],
+  'unrelated-file': [
+    {
+      name: 'Another file, pull_request only',
+      enforcement: 'active',
+      conditions: anotherFile,
+      rules: events('pull_request'),
+    },
   ],
+  'evaluate-only': [
+    {
+      name: 'Another file, evaluate',
+      enforcement: 'evaluate',
+      conditions: anotherFile,
+      rules: events('push'),
+    },
+  ],
+  'disabled-policy': [{ ...allowLabeller, enforcement: 'disabled' }],
+  'whole-repo': [
+    { name: 'Every file', enforcement: 'active', rules: events('pull_request_target') },
+  ],
+  'two-policies': [allowLabeller, load('everything-else')],
 };

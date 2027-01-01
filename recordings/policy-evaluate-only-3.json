@@ -1,0 +1,54 @@
+{
+  "case": "evaluate-only",
+  "round": 3,
+  "policies": [
+    {
+      "name": "Evaluate",
+      "enforcement": "evaluate",
+      "conditions": {
+        "workflow_path": {
+          "include": [
+            ".github/workflows/label.yml"
+          ],
+          "exclude": []
+        }
+      },
+      "rules": [
+        {
+          "type": "restrict_action_events",
+          "parameters": {
+            "allowed_events": [
+              "push"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "path": ".github/workflows/label-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:17:04Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997966867"
+    },
+    {
+      "path": ".github/workflows/label.yml",
+      "event": "pull_request",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:17:04Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997966088"
+    },
+    {
+      "path": ".github/workflows/title-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:17:04Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997966545"
+    }
+  ]
+}

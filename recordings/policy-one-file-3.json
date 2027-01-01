@@ -1,0 +1,54 @@
+{
+  "case": "one-file",
+  "round": 3,
+  "policies": [
+    {
+      "name": "Labeller may use pull_request_target",
+      "enforcement": "active",
+      "conditions": {
+        "workflow_path": {
+          "include": [
+            ".github/workflows/label-target.yml"
+          ],
+          "exclude": []
+        }
+      },
+      "rules": [
+        {
+          "type": "restrict_action_events",
+          "parameters": {
+            "allowed_events": [
+              "pull_request_target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "path": ".github/workflows/label-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:16:48Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997923872"
+    },
+    {
+      "path": ".github/workflows/label.yml",
+      "event": "pull_request",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:16:47Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997923507"
+    },
+    {
+      "path": ".github/workflows/title-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:16:48Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997923855"
+    }
+  ]
+}

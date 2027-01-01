@@ -1,0 +1,29 @@
+# Runs from the default branch with a write token. It never checks out or runs pull request code.
+name: tests-comment
+# #region comment
+on:
+  workflow_run:
+    workflows: [tests]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh api -X GET "repos/$GH_REPO/pulls" -f state=open -f head="$HEAD" \
+            --jq '[.[] | select(.head.sha == env.HEAD_SHA)][0].number // empty')
+          [ -n "$pr" ] || { echo "No open pull request is at $HEAD_SHA"; exit 0; }
+          gh run download "$RUN_ID" --name test-result --dir result
+          head -c 60000 result/result.txt | sed 's/^/    /' > comment.md
+          gh pr comment "$pr" --body-file comment.md
+# #endregion

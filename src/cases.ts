@@ -8,7 +8,10 @@ export type Policy = {
   name: string;
   enforcement: 'active' | 'evaluate' | 'disabled';
   conditions?: { workflow_path: { include: string[]; exclude: string[] } };
-  rules: [{ type: 'restrict_action_events'; parameters: { allowed_events: string[] } }];
+  rules: (
+    | { type: 'restrict_action_events'; parameters: { allowed_events: string[] } }
+    | { type: 'restrict_actions_actors'; parameters: { allowed_actors: { id: number; type: string }[] } }
+  )[];
 };
 
 const policy = (name: string, events: string[], include?: string[], exclude: string[] = [], enforcement: Policy['enforcement'] = 'active'): Policy => ({
@@ -26,6 +29,10 @@ export const CASES: Record<string, Policy[]> = {
   'unrelated-file': [policy('Another file, pull_request only', ['pull_request'], [FILES.other])],
   'evaluate-only': [policy('Evaluate', ['push'], [FILES.other], [], 'evaluate')],
   'disabled-policy': [{ ...allowLabeller, enforcement: 'disabled' }],
+  // The repo's own account, which opens the pull request.
+  'actors-only': [
+    { name: 'Actors', enforcement: 'active', rules: [{ type: 'restrict_actions_actors', parameters: { allowed_actors: [{ id: 365324136, type: 'User' }] } }] },
+  ],
   'whole-repo': [policy('Every file', ['pull_request_target'])],
   'two-policies': [allowLabeller, policy('Everything else, without pull_request_target', OTHER_EVENTS, [], [FILES.label])],
 };

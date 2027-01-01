@@ -1,0 +1,54 @@
+{
+  "case": "unrelated-file",
+  "round": 2,
+  "policies": [
+    {
+      "name": "Another file, pull_request only",
+      "enforcement": "active",
+      "conditions": {
+        "workflow_path": {
+          "include": [
+            ".github/workflows/label.yml"
+          ],
+          "exclude": []
+        }
+      },
+      "rules": [
+        {
+          "type": "restrict_action_events",
+          "parameters": {
+            "allowed_events": [
+              "pull_request"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "path": ".github/workflows/label-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:14:09Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997515788"
+    },
+    {
+      "path": ".github/workflows/label.yml",
+      "event": "pull_request",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:14:09Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997515337"
+    },
+    {
+      "path": ".github/workflows/title-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:14:09Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52997515777"
+    }
+  ]
+}

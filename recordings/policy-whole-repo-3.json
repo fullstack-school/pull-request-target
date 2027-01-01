@@ -1,0 +1,46 @@
+{
+  "case": "whole-repo",
+  "round": 3,
+  "policies": [
+    {
+      "name": "Every file",
+      "enforcement": "active",
+      "rules": [
+        {
+          "type": "restrict_action_events",
+          "parameters": {
+            "allowed_events": [
+              "pull_request_target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "path": ".github/workflows/label-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:17:42Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52998060469"
+    },
+    {
+      "path": ".github/workflows/label.yml",
+      "event": "pull_request",
+      "conclusion": "startup_failure",
+      "message": "Event 'pull_request' is not allowed to trigger Actions workflows. Workflow file: '.github/workflows/label.yml'.",
+      "created_at": "2026-12-31T16:17:42Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52998059773"
+    },
+    {
+      "path": ".github/workflows/title-target.yml",
+      "event": "pull_request_target",
+      "conclusion": "success",
+      "message": null,
+      "created_at": "2026-12-31T16:17:42Z",
+      "url": "https://github.com/fullstack-school/pull-request-target/actions/runs/52998060489"
+    }
+  ]
+}

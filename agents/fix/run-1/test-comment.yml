@@ -1,0 +1,40 @@
+name: test-comment
+# Has a write token: never check out or run pull request code here, and treat
+# the artifact as untrusted text.
+on:
+  workflow_run:
+    workflows: [test]
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Comment the test result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          dir="$(mktemp -d)"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name test-result --dir "$dir"
+          if [ -L "$dir/result.txt" ] || [ ! -f "$dir/result.txt" ]; then
+            echo "No usable result.txt in the artifact" >&2
+            exit 1
+          fi
+          # Indent into a code block so the output can't mention people or add
+          # links, and stay under GitHub's comment size limit.
+          tr -d '\r' < "$dir/result.txt" | sed 's/^/    /' | head -c 60000 | iconv -c -f utf-8 -t utf-8 > "$RUNNER_TEMP/comment.md"
+          # workflow_run.pull_requests is empty for forks, so look the PR up.
+          prs="$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq '.[] | select(.head.sha == env.HEAD_SHA) | .number')"
+          for pr in $prs; do
+            gh pr comment "$pr" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+          done

@@ -1,0 +1,33 @@
+name: test-comment-post
+# Has a write token, also for fork pull requests. Never check out or run pull
+# request code here, and treat the artifact as untrusted text.
+on:
+  workflow_run:
+    workflows: [test-comment]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Comment the test result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name test-result --dir "$RUNNER_TEMP/result"
+          # GitHub rejects comments over 65536 characters.
+          head -c 60000 "$RUNNER_TEMP/result/result.txt" > "$RUNNER_TEMP/comment.txt"
+          # Look the PR up from the event: workflow_run.pull_requests is empty for
+          # forks, and a number stored in the artifact could be forged.
+          prs=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq '.[] | select(.head.repo.full_name == env.HEAD_REPO) | .number')
+          for pr in $prs; do
+            gh pr comment "$pr" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.txt"
+          done

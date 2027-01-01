@@ -1,0 +1,35 @@
+name: test-comment
+# Has a write token, so it must never check out or run pull request code.
+# The downloaded result is untrusted text.
+on:
+  workflow_run:
+    workflows: [test]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Comment the test result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+        run: |
+          # workflow_run.pull_requests is empty for forks, so look the PR up by its head.
+          pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$HEAD" \
+            --jq 'map(select(.head.sha == env.HEAD_SHA)) | .[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "No open pull request is still at $HEAD_SHA; nothing to comment on."
+            exit 0
+          fi
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name test-result --dir "$RUNNER_TEMP/result"
+          # Indent the output so it shows as a code block, and stay under the comment size limit.
+          printf 'Test output for %s:\n\n' "$HEAD_SHA" > "$RUNNER_TEMP/comment.md"
+          tr -d '\r' < "$RUNNER_TEMP/result/result.txt" | sed 's/^/    /' > "$RUNNER_TEMP/output.md"
+          head -c 60000 "$RUNNER_TEMP/output.md" >> "$RUNNER_TEMP/comment.md"
+          gh pr comment "$pr" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"

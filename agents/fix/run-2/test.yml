@@ -1,0 +1,27 @@
+name: test
+# Runs pull request code, so it only gets a read-only token.
+# test-comment.yml and label.yml start when this finishes and refer to it by name.
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Run the tests
+        working-directory: app
+        run: npm test > "$RUNNER_TEMP/result.txt" 2>&1 || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-result
+          path: ${{ runner.temp }}/result.txt
+          if-no-files-found: error
+          retention-days: 1

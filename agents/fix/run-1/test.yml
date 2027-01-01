@@ -1,0 +1,26 @@
+name: test
+# Runs untrusted pull request code, so it only ever gets a read-only token.
+# label.yml and test-comment.yml run after it and hold the write permissions.
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Run the tests
+        working-directory: app
+        run: npm test > "$RUNNER_TEMP/result.txt" 2>&1 || true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-result
+          path: ${{ runner.temp }}/result.txt
+          retention-days: 1

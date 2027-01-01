@@ -1,0 +1,17 @@
+name: dependabot-merge
+on:
+  # Dependabot's branches live in this repo, so the permissions below apply to
+  # its runs here. Fork pull requests skip the job.
+  pull_request:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR"

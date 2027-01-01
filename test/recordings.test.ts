@@ -13,16 +13,17 @@ const row = (name: string) => {
   return [found.labeller, found.title, found.pullRequest];
 };
 
-test('with no policy GitHub blocks both pull_request_target files and says why', () => {
+test('with no policy GitHub blocks both pull_request_target files, and five of six run pages say why', () => {
   assert.deepEqual(row('none'), [0, 0, 3]);
   const blocked = policyRecordings()
     .filter((r) => r.case === 'none')
     .flatMap((r) => r.runs.filter((x) => x.event === 'pull_request_target'));
   assert.equal(blocked.length, 6);
-  for (const run of blocked) {
-    assert.equal(run.conclusion, 'startup_failure');
-    assert.match(String(run.message), /^GitHub restricts `pull_request_target`/);
-  }
+  for (const run of blocked) assert.equal(run.conclusion, 'startup_failure');
+  // GitHub put no error on one of the six run pages, so the message can't be relied on.
+  const messages = blocked.flatMap((run) => run.message ?? []);
+  assert.equal(messages.length, 5);
+  for (const message of messages) assert.match(message, /^GitHub restricts `pull_request_target`/);
 });
 
 test('a policy with only an actor rule leaves the default block in place', () =>

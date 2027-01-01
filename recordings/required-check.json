@@ -1,0 +1,12 @@
+{
+  "read": "2027-01-01",
+  "how": "Pull request 3 with a ruleset requiring the checks tests and title. title is the job in title-target.yml, which GitHub blocked.",
+  "pullRequest": {
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "BLOCKED",
+    "statusCheckRollup": "SUCCESS"
+  },
+  "withoutTheRequiredTitle": {
+    "mergeStateStatus": "CLEAN"
+  }
+}
